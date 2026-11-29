@@ -1,4 +1,4 @@
-# Hello Baby — Backend Spring Boot (AA3-EV01 y AA5-EV01)
+# Hello Baby — Backend Spring Boot (AA3-EV01, AA5-EV01, AA5-EV02 y AA5-EV03)
 
 Codificación del módulo **Empleados** con **Spring Boot 3.3.5**, Spring MVC,
 JdbcTemplate y transacciones declarativas, y del servicio web de
@@ -18,6 +18,7 @@ repositorio y modelo. Los documentos y scripts citados abajo se incluyen en este
   registro, edición y eliminación de empleados.
 - `backend-java/docs/05_diagrama_de_clases.md`: entidad, repositorio y servicio.
 - `docs/06_diseno_servicio_web.md`: endpoints, formato de respuesta y flujo AA5-EV01.
+- `docs/07_diseno_api_proyecto.md`: diseño y documentación de todas las API del proyecto (AA5-EV03).
 
 ## Estructura
 
@@ -26,6 +27,7 @@ src/main/java/com/hellobaby/
 ├── HelloBabyApplication.java              arranque de la aplicación
 ├── controller/EmpleadoController.java     rutas GET y POST del módulo Empleados
 ├── controller/AuthController.java         servicios REST /api/auth (AA5-EV01)
+├── controller/EmpleadoApiController.java  servicios REST /api/empleados (AA5-EV03)
 ├── dto/Credenciales.java                  usuario y contraseña recibidos
 ├── dto/RespuestaAutenticacion.java        respuesta JSON uniforme
 ├── service/AuthService.java               registro, firma y autenticación
@@ -72,6 +74,37 @@ Invoke-RestMethod -Method Post -Uri "$base/login" -ContentType 'application/json
 > firman con SHA-256 y sal aleatoria; no se almacenan en texto plano. En
 > producción se recomienda BCrypt y persistencia en MySQL.
 
+## API REST de empleados (AA5-EV03)
+
+Se implementó con `@RestController` bajo el prefijo `/api/empleados`:
+
+| Método | Ruta | Éxito | Error |
+|---|---|---|---|
+| `GET` | `/api/empleados` | `200 OK` + lista (acepta `?tipo=peluqueria|barberia`) | — |
+| `GET` | `/api/empleados/{id}` | `200 OK` + empleado | `404` si no existe, `400` si el id es inválido |
+| `POST` | `/api/empleados` | `201 Created` + empleado y cabecera `Location` | `400` si falla la validación |
+| `PUT` | `/api/empleados/{id}` | `200 OK` + empleado actualizado | `404` si no existe, `400` si falla la validación |
+| `DELETE` | `/api/empleados/{id}` | `204 No Content` | `404` si no existe |
+
+Cuerpo JSON para `POST` y `PUT`:
+
+```json
+{
+  "nombres": "Karen",
+  "apellidos": "Salazar",
+  "cedula": "1234567890",
+  "correo": "karen@hellobaby.com",
+  "whatsapp": "3001234567",
+  "rol": "Estilista",
+  "tipo": "peluqueria",
+  "fechaNacimiento": "2000-01-01",
+  "activo": true
+}
+```
+
+> El detalle completo de cada servicio, sus validaciones y ejemplos está en
+> `docs/07_diseno_api_proyecto.md`.
+
 ## Ejecutar
 
 ```powershell
@@ -104,9 +137,10 @@ java -jar target/hello-baby-springboot.war
 - `EmpleadoControllerTest`: modelo de la JSP y redirecciones con MockMvc.
 - `AuthServiceTest`: registro, login correcto, clave incorrecta, duplicados y validación.
 - `AuthControllerTest`: códigos `201`, `200`, `401`, `400` y alias `password`.
+- `EmpleadoApiControllerTest`: servicios REST `200`, `201`, `204`, `400` y `404` (AA5-EV03).
 
 ```powershell
 mvn -q test
 ```
 
-Al ejecutarlas pasan las 14 pruebas sin fallos.
+Al ejecutarlas pasan las 24 pruebas sin fallos.
