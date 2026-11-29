@@ -11,6 +11,22 @@ La documentación sigue los lineamientos generales de la evidencia
 **GFPI-F-135 V02** y se versiona en el repositorio
 `https://github.com/karenbetancursalazar-eng/hello-baby`.
 
+### Alcance de esta entrega
+
+Esta evidencia cubre los servicios necesarios para las funcionalidades ya
+implementadas en el proyecto: **autenticación de usuarios** (AA5-EV01) y
+**administración de empleados** (módulo JDBC/MVC de AA3-EV01). Los módulos de
+clientes, servicios, citas y ganancias hacen parte del diseño general del
+producto, pero todavía no tienen entidad, persistencia ni reglas de negocio
+codificadas en el backend; por eso no se exponen servicios REST para ellos en
+esta entrega.
+
+La decisión es deliberada: la guía pide los servicios necesarios para el
+software **a desarrollar en la evidencia**, no un catálogo completo de
+funcionalidades futuras. Cuando esos módulos se implementen, seguirán el mismo
+patrón documentado aquí (`@RestController` -> `@Service` -> repositorio) y se
+agregarán a este mismo documento.
+
 ## 2. Arquitectura
 
 ```text

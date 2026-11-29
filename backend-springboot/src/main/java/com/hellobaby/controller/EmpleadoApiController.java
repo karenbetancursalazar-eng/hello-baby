@@ -52,7 +52,7 @@ public class EmpleadoApiController {
         List<Empleado> empleados = empleadoService.listarEmpleados();
         if (tipo != null && !tipo.isBlank()) {
             String filtro = tipo.trim();
-             empleados = empleados.stream()
+            empleados = empleados.stream()
                 .filter(empleado -> filtro.equalsIgnoreCase(empleado.getTipo()))
                 .toList();
         }
