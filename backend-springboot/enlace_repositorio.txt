@@ -29,3 +29,11 @@ Evidencia GA7-220501096-AA5-EV01:
 - Repositorio: https://github.com/karenbetancursalazar-eng/hello-baby
 - Commit del código AA5-EV01: e6a013a
 Rama: main
+
+Evidencia GA7-220501096-AA5-EV03:
+- Diseno y codificacion de las API del proyecto Hello Baby.
+- Repositorio: https://github.com/karenbetancursalazar-eng/hello-baby
+- Commit del codigo AA5-EV03: c516e73
+- Rama: main
+- Documentacion: docs/07_diseno_api_proyecto.md
+- Pruebas ejecutadas: 24, sin fallos
