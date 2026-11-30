@@ -1,0 +1,277 @@
+{
+  "info": {
+    "name": "Hello Baby - API del proyecto (AA5-EV04) URL directa",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "URLs absolutas. No es necesario configurar variables base_url. Ejecutar P-01 a P-08 en orden."
+  },
+  "variable": [
+    {
+      "key": "usuario",
+      "value": "ev04_usuario_4"
+    },
+    {
+      "key": "contrasena",
+      "value": "clave123"
+    },
+    {
+      "key": "id_empleado",
+      "value": "18"
+    }
+  ],
+  "item": [
+    {
+      "name": "P-01 Registro de usuario",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/hello-baby-springboot/api/auth/register"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"{{usuario}}\",\n  \"contrasena\": \"{{contrasena}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "P-02 Login correcto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/hello-baby-springboot/api/auth/login"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"{{usuario}}\",\n  \"contrasena\": \"{{contrasena}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "P-03 Login incorrecto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/hello-baby-springboot/api/auth/login"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"{{usuario}}\",\n  \"contrasena\": \"mal1234\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "P-04 Listar empleados",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/hello-baby-springboot/api/empleados"
+        }
+      }
+    },
+    {
+      "name": "P-05 Crear empleado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 201\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"id_empleado\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/hello-baby-springboot/api/empleados"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombres\": \"Prueba\",\n  \"apellidos\": \"EV04\",\n  \"cedula\": \"8888888888\",\n  \"correo\": \"ev04b@hellobaby.com\",\n  \"whatsapp\": \"3009999999\",\n  \"rol\": \"Estilista\",\n  \"tipo\": \"peluqueria\",\n  \"fechaNacimiento\": \"2000-01-01\",\n  \"activo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "P-06 Consultar empleado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/hello-baby-springboot/api/empleados/{{id_empleado}}"
+        }
+      }
+    },
+    {
+      "name": "P-07 Actualizar empleado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/hello-baby-springboot/api/empleados/{{id_empleado}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombres\": \"Prueba\",\n  \"apellidos\": \"EV04 Actualizado\",\n  \"cedula\": \"8888888888\",\n  \"correo\": \"ev04b@hellobaby.com\",\n  \"whatsapp\": \"3009999999\",\n  \"rol\": \"Estilista\",\n  \"tipo\": \"peluqueria\",\n  \"fechaNacimiento\": \"2000-01-01\",\n  \"activo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "P-08 Eliminar empleado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/hello-baby-springboot/api/empleados/{{id_empleado}}"
+        }
+      }
+    }
+  ]
+}
